@@ -1,1 +1,1 @@
-Welcome to the hub wiki!
+* [Create-environments-using-blueprints](https://github.com/subutai-io/hub/wiki/HOWTO:-Create-environments-using-blueprints)
