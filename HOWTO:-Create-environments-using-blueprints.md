@@ -174,7 +174,7 @@ To successfully build an environment you should have a set of reserved domains r
 
 To enable SSH access via SSH keys you can define “sshKey” property. The value of this field should be a name of the SSH key name uploaded by user in the user profile.
 
-##Selecting peers according to restrictions
+### Selecting peers according to restrictions
 Using “peerGroups” property of the blueprint we can specify placement of container on certain peers.
 
 
