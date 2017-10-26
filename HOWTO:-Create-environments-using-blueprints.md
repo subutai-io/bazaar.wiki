@@ -1,7 +1,7 @@
 Subutai blueprints can be used to automate environment creation using a simple document in JSON format that describes the environment to be built. Currently, you can use our first version of Environment Blueprint as shown in the example below:
 ```
 {
-  "name": "${environmentName}",
+  "name": "My first environment",
   "description": "Test blueprint",
   "nodes": [
     {
@@ -25,10 +25,7 @@ Subutai blueprints can be used to automate environment creation using a simple d
   ],
   "peerGroups": [
     {
-      "name": "US-GROUP",
-      "pricingPref": {
-        "maxPrice": "${maxPrice}"
-      }
+      "name": "US-GROUP"
     }
   ]
 }
