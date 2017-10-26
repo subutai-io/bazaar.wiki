@@ -84,30 +84,16 @@ Blueprints are comparable to Amazon’s Cloud Formation files, however, they’r
 ```
 As you can see, the blueprint consists of the two fields: the "name" and "nodes" fields. The field “name” is used for specifying the name of the resulting environment, and the field “nodes” is the list of containers that you want to create. Each container must be described in detail, which template is used when creating a container, its size and of course the name of the container and belong to the particular peer group. The possible values of the field “size” are TINY, SMALL, MEDIUM, LARGE, HUGE. The size values are predetermined container configurations with fixed parameters on the amount of RAM, the size of their disk, and the allowed usage of CPU. Available container sizes:
 
-Size
-RAM
-Disk
-CPU
-TINY
-256MiB
-4GiB
-10%
-SMALL
-512MiB
-10GiB
-25%
-MEDIUM
-1024MiB
-20GiB
-50%
-LARGE
-2048MiB
-40GiB
-75%
-HUGE
-4096MiB
-100GiB
-100%
+
+
+
+|Size|RAM|Disk|CPU|
+|---|---|---|---|
+TINY|256MiB|4GiB|10%|
+|SMALL|512MiB|10GiB|25%|
+|MEDIUM|1024MiB|20GiB|50%|
+|LARGE|2048MiB|40GiB|75%|
+|HUGE|4096MiB|100GiB|100%|
 
 Currently, all our products that works with the environments are able to operate with blueprint files and can automatically create environments using the descriptions of containers. So, in our Subutai product we have implemented REST API for processing blueprint files. On the side of the Hub we implemented integration with GitHub where the user can place blueprints in its repository and with the aid of UI can initiate the process of creation of the environment. At the moment everything is still in development and does not claim to be complete. In the future we are planning to add new structural data, in particular we will add a set of matching conditions that will be used to automatically select peers.
 
