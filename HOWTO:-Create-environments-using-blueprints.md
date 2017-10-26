@@ -1,5 +1,5 @@
 Subutai blueprints can be used to automate environment creation using a simple document in JSON format that describes the environment to be built. Currently, you can use our first version of Environment Blueprint as shown in the example below:
-`
+```
 {
   "name": "${environmentName}",
   "description": "Test blueprint",
@@ -32,21 +32,21 @@ Subutai blueprints can be used to automate environment creation using a simple d
     }
   ]
 }
-`
+```
 ## Environment Blueprints
 
 Users can instantly build ready to use environments with Social Blueprints. Blueprints are succinct human-readable descriptions in JSON format outlining:
 
-the software installed in the environment, 
-its configuration settings, and 
+- the software installed in the environment, 
+-its configuration settings, and 
 declarative constraints and preferences
 
 This “logical” description guides the automatic construction of cloud environments. The orchestration engine builds an actual, “physical”, environment while searching for available peer resources. The details of an environment’s physical configuration, i.e. topology, emerge in this process while satisfying constraints and preferences for the required resources.
 
 Blueprints are comparable to Amazon’s Cloud Formation files, however, they’re much simpler and more concise since many physical details are omitted. Let computers deal with the tedious nature of all the details. We just need to tell them what we want. 
 
- Example Blueprint
-
+### Example Blueprint
+```
 {
 	"name": "My first environment",
 	"nodes": [{
@@ -81,8 +81,8 @@ Blueprints are comparable to Amazon’s Cloud Formation files, however, they’r
 		}
 	}]
 }
-
-As you can see, the blueprint consists of the two fields: the "name" and "nodes" fields. The field “name” is used for specifying the name of the resulting environment, and the field “nodes” is the list of containers that you want to create. Each container must be described in detail, which template is used when creating a container, its size and of course the name of the container and belong to particular peer group. The possible values of the field “size” are TINY, SMALL, MEDIUM, LARGE, HUGE. The size values are predetermined container configurations with fixed parameters on the amount of RAM, the size of their disk, and the allowed usage of CPU. Available container sizes:
+```
+As you can see, the blueprint consists of the two fields: the "name" and "nodes" fields. The field “name” is used for specifying the name of the resulting environment, and the field “nodes” is the list of containers that you want to create. Each container must be described in detail, which template is used when creating a container, its size and of course the name of the container and belong to the particular peer group. The possible values of the field “size” are TINY, SMALL, MEDIUM, LARGE, HUGE. The size values are predetermined container configurations with fixed parameters on the amount of RAM, the size of their disk, and the allowed usage of CPU. Available container sizes:
 
 Size
 RAM
