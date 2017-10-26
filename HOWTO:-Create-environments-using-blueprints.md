@@ -11,13 +11,13 @@ Subutai blueprints can be used to automate environment creation using a simple d
       "size": "TINY"
     },
     {
-      "name": "master2",
+      "name": "master1",
       "template": "master",
       "peer_group": "US-GROUP",
       "size": "SMALL"
     },
     {
-      "name": "master3",
+      "name": "master2",
       "template": "master",
       "peer_group": "US-GROUP",
       "size": "TINY"
@@ -32,7 +32,7 @@ Subutai blueprints can be used to automate environment creation using a simple d
 ```
 ## Environment Blueprints
 
-Users can instantly build ready to use environments with Social Blueprints. Blueprints are succinct human-readable descriptions in JSON format outlining:
+Users can instantly build ready to use environments with Subutai Blueprints. Blueprints are succinct human-readable descriptions in JSON format outlining:
 
 - the software installed in the environment, 
 -its configuration settings, and 
@@ -47,10 +47,10 @@ Blueprints are comparable to Amazon’s Cloud Formation files, however, they’r
 {
 	"name": "My first environment",
 	"nodes": [{
-			"name": "ansible-1",
+			"name": "Master-1",
 			"size": "TINY",
 			"template": "master",
-			"peer_group": "ANSIBLE-GROUP"
+			"peer_group": "MASTER-GROUP"
 		},
 		{
 			"name": "Tomcat_1",
@@ -66,7 +66,7 @@ Blueprints are comparable to Amazon’s Cloud Formation files, however, they’r
 		}
 	],
 	"peerGroups": [{
-		"name": "ANSIBLE-GROUP",
+		"name": "MASTER-GROUP",
 		"pricingPref": {
 			"maxPrice": "21"
 		}
@@ -90,7 +90,7 @@ TINY|256MiB|4GiB|10%|
 |LARGE|2048MiB|40GiB|75%|
 |HUGE|4096MiB|100GiB|100%|
 
-Currently, all our products that works with the environments are able to operate with blueprint files and can automatically create environments using the descriptions of containers. So, in our Subutai product we have implemented REST API for processing blueprint files. On the side of the Hub we implemented integration with GitHub where the user can place blueprints in its repository and with the aid of UI can initiate the process of creation of the environment. At the moment everything is still in development and does not claim to be complete. In the future we are planning to add new structural data, in particular we will add a set of matching conditions that will be used to automatically select peers.
+Currently, all our products that work with the environments are able to operate with blueprint files and can automatically create environments using the descriptions of containers. So, in our Subutai product we have implemented REST API for processing blueprint files. On the side of the Hub we implemented integration with GitHub where the user can place blueprints in its repository and with the aid of UI can initiate the process of creation of the environment. At the moment everything is still in development and does not claim to be complete. In the future we are planning to add new structural data, in particular we will add a set of matching conditions that will be used to automatically select peers.
 
 ## How does it work?
 If we look at the workflow of environment creation without going into the technical details of the implementation, the process of the environment creation looks like following way:
@@ -99,7 +99,7 @@ If we look at the workflow of environment creation without going into the techni
 - Generation of topology of the environment based on the blueprint which describes the distribution of containers among peers;
 - Creation of the environment based on the topology.
 
-The distribution of containers among peers must satisfy the conditions described in the blueprint file. The Implementation of the distribution is a most time-consuming part of the automatic environment creation process and should accept many factors such as the workload of the resource host, the ability to provide an adequate bandwidth of network subsystem, the performance of target host, peer proximity and many others.
+The distribution of containers among peers must satisfy the conditions described in the blueprint file. The Implementation of the distribution is a most time-consuming part of the automatic environment creation process and should accept many factors such as the metrics of the resource host and many others.
 
 Total disk amount and RAM required to build are calculated according to container size.
 
@@ -109,11 +109,9 @@ Thus, using blueprints provides us with a simple and fully automated way to buil
 The blueprints can have variables that can be assigned in the environment build step. The variable format should satisfy the following pattern: “${variable_name}”. To facilitate the environment creation process we can use predefined user variables. To define user variables please use appropriate UI in the user profile.
 
 ## Exposing ports
-The current implementation supports port mapping for peers which has direct access to the Internet. NATed peers are not supported on blueprint wizard yet but are planned to be supported in the near future.
+The current implementation supports port mapping for peers which have direct access to the Internet. NATed peers are not supported by blueprint wizard yet but are planned to be supported in the near future.
 
 Let’s see an example blueprint with port mapping below:
-
-[https://github.com/tjamakeev/master3/blob/master/Subutai.json](https://github.com/tjamakeev/master3/blob/master/Subutai.json)
 
 ### Example Blueprint with port exposing
 ```
@@ -148,7 +146,7 @@ Let’s see an example blueprint with port mapping below:
       ]
     },
     {
-      "name": "master3",
+      "name": "master2",
       "template": "master",
       "peer_group": "US-GROUP",
       "size": "TINY"
@@ -162,20 +160,22 @@ Let’s see an example blueprint with port mapping below:
       }
     }
   ],
-  "sshKey": "ztimur"
+  "sshKey": "my-cloud-key"
 }
 ```
 
-As we can see in above example blueprint, Subutai Hub is able to expose particular container to public access.
+As we can see in above example blueprint, Subutai Hub is able to expose a particular container to public access.
 
-To expose container we have to use exposed ports list such as in the example and describe a few exposed ports. 
+To expose a container we have to use "exposed ports" list such as in the example and describe a few exposed ports. 
 
 Currently, supported protocols are HTTP, HTTPS, UDP, TCP.
 
-To successfully build an environment you should have ready to use RESERVED user domains that are used in the exposed ports list.
+To successfully build an environment you should have a set of reserved domains ready to be used in the exposed ports list.
 
-Selecting peers according to restrictions
-Using “peerGroups” property of the blueprint we can manage peers selecttion way to use them later to place our containers. 
+To enable SSH access via SSH keys you can define “sshKey” property. The value of this field should be a name of the SSH key name uploaded by user in the user profile.
+
+##Selecting peers according to restrictions
+Using “peerGroups” property of the blueprint we can specify placement of container on certain peers.
 
 
 ### Example of peer group
@@ -203,10 +203,8 @@ The current implementation supports following properties:
 
 ## Configuring the environment
 
-After successful creation of your environment, next step is configuration. For setting up and preparing the environment for launching and further exploitation, Subutai Hub allows you to execute an ansible script. Currently, we have prepared an ansible playbook to configure Apache Cassandra cluster as an example. To launch this ansible playbook we are using predefined special template named as ‘ansible’. So to use this playbook, your environment must contain a container derived from the ansible template.
+After successful creation of your environment, next step is configuration. For setting up and preparing the environment for launching and further exploitation, Subutai Hub allows you to execute an ansible script. 
 Of course, you can skip this step. In this case, you just leave configuration property empty.
-In the near future, we are planning to allow using user-defined ansible playbooks from public repositories such as GitHub.
-
 
 ### Example of blueprint with configuration section
 ```
@@ -247,7 +245,6 @@ In the near future, we are planning to allow using user-defined ansible playbook
      }
    }
  ],
- "sshKey": "ztimur",
 
  "configuration": {
    "playbook": "https://github.com/platium/commands/archive/master.zip",
@@ -257,4 +254,4 @@ In the near future, we are planning to allow using user-defined ansible playbook
 ```
 As you can see, in the example above we have added configuration property to initiate launching of ansible playbook. In this case, Subutai Hub after successful creation of the environment will launch the ansible playbook from the URL specified. The URL is a link to github repo archive download. It will be decompressed and run according to the script parameter which contains the path to the entry point yaml file.
 
-To enable SSH access via SSH keys you can define “sshKey” property. The value of this field should be a name of the SSH key name uploaded by user in the user profile.
+
