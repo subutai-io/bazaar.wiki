@@ -1,10 +1,10 @@
-# ### 1. Introduction
+# 1. Introduction
 In this installation guide we have included general information about EZ-Desktop and
 installation scenarios.
 ### 1.1 Purpose of Subutai EZ-Desktop
 Subutai users may have desktop applications running on Subutai containers. For this users,
 Subutai providing easy desktop (EZ-Desktop) feature and desktop templates.
-### ### 1.2 What is EZ-Desktop
+### 1.2 What is EZ-Desktop
 EZ-Desktop is a remote desktop solution provided by Subutai, where users can easily get access
 into the graphical user interface of desktop applications running on Subutai containers.
 # 2. Installation plan
