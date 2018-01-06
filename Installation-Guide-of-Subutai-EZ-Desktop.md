@@ -23,7 +23,7 @@ io/browsers/releases
 Application part
 List of required other components:
 * X2Go Client
-* How to install based on your OS:
+* *  How to install based on your OS:
 https://wiki.x2go.org/doku.php/doc:installation:x2goclient
 * Windows direct download link: https://code.x2go.org/releases/binary-
 win32/x2goclient/releases/4.1.0.0-2017.03.11/x2goclient-4.1.0.0-2017.03.11-
@@ -34,7 +34,8 @@ setup.exe
 ### 2.2 Installation
 1. Open Subutai Hub https://hub.subut.ai and create environment with any template with
 suffix ****-desktop, please use LARGE or HUGE size for this container
-2. After successfully environment creation, add your SSH key via:◦ Subutai Tray → SSH-keys management → select your key(s) and environment then
+2. After successfully environment creation, add your SSH key via:
+* Subutai Tray → SSH-keys management → select your key(s) and environment then
 click Deploy Key(s) button.
 * Subutai Hub → Goto environment details page → SSH Keys tab → click Add SSH
 Key button and select your computer public ssh key
