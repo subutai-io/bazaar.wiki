@@ -13,30 +13,30 @@ review if you have Subutai Hub account and Subutai peer (if you do not have, you
 with latest version.
 ### 2.1 Preparing to install components
 List of required Subutai components:
-• Subutai peer (version 6.3.0 or latest)
-• Subutai E2E Plugin (version 4.1.0 or latest)
-◦ More info: Search for Subutai E2E Plugin from Chrome webstore or Safari
+* Subutai peer (version 6.3.0 or latest)
+* Subutai E2E Plugin (version 4.1.0 or latest)
+* More info: Search for Subutai E2E Plugin from Chrome webstore or Safari
 Extensions Gallery. For manual installation: https://github.com/subutai-
 io/browsers/releases
-• Subutai Tray (version 6.5.0 or latest)
-◦ More info: https://subutai.io/install/index.html, Install the Subutai OS Tray
+* Subutai Tray (version 6.5.0 or latest)
+* More info: https://subutai.io/install/index.html, Install the Subutai OS Tray
 Application part
 List of required other components:
-• X2Go Client
-◦ How to install based on your OS:
+* X2Go Client
+* How to install based on your OS:
 https://wiki.x2go.org/doku.php/doc:installation:x2goclient
-◦ Windows direct download link: https://code.x2go.org/releases/binary-
+* Windows direct download link: https://code.x2go.org/releases/binary-
 win32/x2goclient/releases/4.1.0.0-2017.03.11/x2goclient-4.1.0.0-2017.03.11-
 setup.exe
-◦ OS X download link: http://code.x2go.org/releases/binary-macosx/x2goclient
-◦ Linux users please follow above x2go wiki link
-◦ After installation you don’t need to open or user it, it will be used by Subutai Tray.
+* OS X download link: http://code.x2go.org/releases/binary-macosx/x2goclient
+* Linux users please follow above x2go wiki link
+* After installation you don’t need to open or user it, it will be used by Subutai Tray.
 ### 2.2 Installation
 1. Open Subutai Hub https://hub.subut.ai and create environment with any template with
 suffix ****-desktop, please use LARGE or HUGE size for this container
 2. After successfully environment creation, add your SSH key via:◦ Subutai Tray → SSH-keys management → select your key(s) and environment then
 click Deploy Key(s) button.
-◦ Subutai Hub → Goto environment details page → SSH Keys tab → click Add SSH
+* Subutai Hub → Goto environment details page → SSH Keys tab → click Add SSH
 Key button and select your computer public ssh key
 3. After successfully adding SSH key, goto Subutai Tray → Environments → select your
 environment, now you should see environment containers list with SSH and DESKTOP
