@@ -13,12 +13,16 @@ review if you have Subutai Hub account and Subutai peer (if you do not have, you
 with latest version.
 ### 2.1 Preparing to install components
 List of required Subutai components:
+
 **Subutai peer (version 6.3.0 or latest)**
+
 **Subutai E2E Plugin (version 4.1.0 or latest)**
  *  More info: Search for Subutai E2E Plugin from Chrome webstore or Safari Extensions Gallery. For manual installation: https://github.com/subutai-io/browsers/releases
+
 **Subutai Tray (version 6.5.0 or latest)**
  *  More info: https://subutai.io/install/index.html, Install the Subutai OS Tray Application part
 List of required other components:
+
 **X2Go Client**
  *  How to install based on your OS: https://wiki.x2go.org/doku.php/doc:installation:x2goclient
  *  Windows direct download link: https://code.x2go.org/releases/binary-win32/x2goclient/releases/4.1.0.0-2017.03.11/x2goclient-4.1.0.0-2017.03.11-setup.exe
