@@ -1,7 +1,3 @@
-Hub API
-=======
-
-Subutai Social Hub Client API
 
 **Version:** 1.0.0
 
