@@ -6,7 +6,7 @@
 ##### ***POST***
 **Summary:** Authenticate
 
-**Description:** The endpoint allows client to authenticate with Hub
+**Description:** The endpoint allows client to authenticate with Bazaar
 
 **Parameters**
 
@@ -858,7 +858,7 @@
 | name | string | name of organization | No |
 | description | string |  | No |
 | type | string | type of organization | No |
-| verified | boolean | indicates if organization is verified by Hub | No |
+| verified | boolean | indicates if organization is verified by Bazaar | No |
 | registerDate | dateTime | Date when organization was created | No |
 | owner | [Member](#member) | Owner of organization | No |
 | members | [ [Member](#member) ] | Members of organization | No |
