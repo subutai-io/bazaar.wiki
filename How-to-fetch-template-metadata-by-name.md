@@ -20,3 +20,5 @@ Special notes:
 
 Special use-case:
 * if **id** parameter is present, all other parameters are ignored, **name** is not mandatory in this case.
+
+```https://bazaar.subutai.io/rest/v1/cdn/template?id={template-id}```
