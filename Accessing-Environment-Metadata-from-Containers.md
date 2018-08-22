@@ -1,12 +1,12 @@
-# Introduction
+# Metadata API
 
 Sometimes access to metadata about environments is needed from within scripts running inside containers. This document describes the REST API accessible from any environment container to acquire such information.
 
-# Using the API
+## Making API Calls
 
-Obtaining the environment's meta-data requires basic HTTP utilities such as `curl` or other. So, please make sure that you have `curl` installed in the container(s). 
+Obtaining the environment's meta-data requires basic HTTP utilities such as `curl` or other CLI client. So, please make sure that you have `curl` installed in the container(s). 
 
-In order to install `curl` into a fresh container, please emit the following commands: `apt update && apt install -y curl`.
+> In order to install `curl` into a fresh container, please use the following commands: `apt update && apt install -y curl`.
 
 In order to obtain the environment's meta-data, please create a shell script such as:
 
