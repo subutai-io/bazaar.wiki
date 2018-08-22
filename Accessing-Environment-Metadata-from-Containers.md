@@ -8,7 +8,7 @@ Obtaining the environment's meta-data requires basic HTTP utilities such as `cur
 
 > In order to install `curl` into a fresh container, please use the following commands: `apt update && apt install -y curl`.
 
-In order to obtain the environment's meta-data, please create a shell script such as:
+The following shell script pulls down the environment's metadata in JSON format:
 
 ```bash
 #!/bin/bash
@@ -18,10 +18,11 @@ IP=`hostname -i`
 curl -k -X POST "https://10.10.10.1:8443/rest/v1/environments/${IP}/info"
 cat /root/env
 ```
-and execute it.
 
-**Note**: The script should be executed in the deployed container only.
+**Note**: The script should be executed in an environment container only.
 
-Current meta-data of the environment should be in `/root/env` file.
+> TODO - add parameter to script above to dump anywhere
+> TODO - add information on the JSON format
 
-Enjoy!
+Current meta-data of the environment will be in the `env` file dropped into the current working directory where you execute these commands.
+
