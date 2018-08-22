@@ -1,4 +1,8 @@
-Sometimes we need a meta-data about the environment. Currently, we have implemented REST API, that is accessible from any container of the environment.
+# Introduction
+
+Sometimes access to metadata about environments is needed from within scripts running inside containers. This document describes the REST API accessible from any environment container to acquire such information.
+
+# Using the API
 
 Obtaining the environment's meta-data requires basic HTTP utilities such as `curl` or other. So, please make sure that you have `curl` installed in the container(s). 
 
