@@ -23,7 +23,7 @@ cat /root/env
 
 > **TODO** - add parameter to script above to dump anywhere
 
-> **TODO - add information on the JSON format
+> **TODO** - add information on the JSON format
 
 Current meta-data of the environment will be in the `env` file dropped into the current working directory where you execute these commands.
 
