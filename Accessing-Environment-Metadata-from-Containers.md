@@ -6,7 +6,7 @@ Sometimes access to metadata about environments is needed from within scripts ru
 
 Obtaining the environment's meta-data requires basic HTTP utilities such as `curl` or other CLI client. So, please make sure that you have `curl` installed in the container(s). 
 
-> In order to install `curl` into a fresh container, please use the following commands: `apt update && apt install -y curl`.
+> To install `curl` into a fresh container, please use the following commands: `apt update && apt install -y curl`.
 
 The following shell script pulls down the environment's metadata in JSON format:
 
@@ -45,14 +45,14 @@ echo "Saving environment meta-data to: $DIRECTORY/envinfo.json"
 mv /root/env $DIRECTORY/envinfo.json
 ```
 
-**Note**: The script should be executed in an environment container only.
+**Note**: The script must be executed in an environment container only.
 
-Current meta-data of the environment will be in the `envinfo.json` file dropped into the current working directory where you execute these commands.
+Current metadata of the environment will be in the `envinfo.json` file dropped into the current working directory where you execute these commands.
 
-To dump target meta-data file to the dedicated directory, you can pass absolute or relative directory path.
+To dump target metadata file to the dedicated directory, you can pass an absolute or relative directory path.
 
 Examples (`envinfo.sh` is the name of the above shell script):
-> `$./envinfo.sh env1`  will place meta-data file into a subdirectory `env1` of the current working directory
+> `$./envinfo.sh env1`  will place metadata file into a subdirectory `env1` of the current working directory
 
 > `$./envinfo.sh /root/env2`  will place meta-data file into `/root/env2` directory
 
@@ -130,5 +130,5 @@ Examples (`envinfo.sh` is the name of the above shell script):
 }
 ```
 
-**Note:** Current implementation could not determine the state of the containers placed in the other peers of the environment, so their state `UNKNOWN`. We are working on imporving meta-data API and in the next releases we are going provide more comprehensive API.
+**Note:** This current implementation could not determine the state of the containers placed in other peers of the environment, so their state is `UNKNOWN`. We are working on improving this metadata API and in the next releases, we will provide a more comprehensive one.
   
