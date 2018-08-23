@@ -56,7 +56,8 @@ Examples (`envinfo.sh` is the name of the above shell script):
 
 > `$./envinfo.sh /root/env2`  will place meta-data file into `/root/env2` directory
 
-> Example of metadata file:
+## Response Metadata Example
+
 ```json
 {
   "id": "25078c7b-b828-4185-a455-b96e349e334f",
