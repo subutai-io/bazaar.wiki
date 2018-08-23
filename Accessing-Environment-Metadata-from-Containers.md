@@ -15,8 +15,34 @@ The following shell script pulls down the environment's metadata in JSON format:
 #IP=`/sbin/ip -4 -o addr show dev eth0 | awk '{split($4,a,"/");print a[1]}'`
 # or
 IP=`hostname -i`
+
+if [ -f /root/env ]; then
+    rm /root/env
+fi
+
 curl -k -X POST "https://10.10.10.1:8443/rest/v1/environments/${IP}/info"
-cat /root/env
+
+if [ ! -f /root/env ]; then
+    echo "Could not obtain environment meta-data"
+    exit 1
+fi
+
+DIRECTORY=`pwd`
+
+if [ ! -z "$1" ]; then
+    if [[ "$1" = /* ]]; then
+	DIRECTORY=$1
+    else
+	DIRECTORY="$DIRECTORY/$1"
+    fi
+fi
+
+if [ ! -d "$DIRECTORY" ]; then
+    $(mkdir -p "$DIRECTORY")
+fi
+
+echo "Saving environment meta-data to: $DIRECTORY/envinfo.json"
+mv /root/env $DIRECTORY/envinfo.json
 ```
 
 **Note**: The script should be executed in an environment container only.
@@ -25,5 +51,11 @@ cat /root/env
 
 > **TODO** - add information on the JSON format
 
-Current meta-data of the environment will be in the `env` file dropped into the current working directory where you execute these commands.
+Current meta-data of the environment will be in the `envinfo.json` file dropped into the current working directory where you execute these commands.
 
+To dump target meta-data file to dedicated directory, you can pass absoulte or relative directory path.
+
+Examples (`envinfo.sh` is the name of the above shell script):
+> `$./envinfo.sh env1`  will place meta-data file into subdirectory of the current working directory
+
+> `$./envinfo.sh /root/env2`  will place meta-data file into `/root/env2` directory
